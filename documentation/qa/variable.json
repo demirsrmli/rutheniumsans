@@ -1,0 +1,48 @@
+{
+  "profile": "googlefonts",
+  "fontspector": "1.9.3",
+  "summary": {
+    "SKIP": 61,
+    "PASS": 134,
+    "INFO": 14,
+    "WARN": 3
+  },
+  "findings": [
+    {
+      "filename": "fonts/variable/RutheniumSans[wght].ttf",
+      "check_id": "googlefonts/vendor_id",
+      "worst_status": "WARN",
+      "subresults": [
+        {
+          "message": "OS/2 VendorID value 'RUTH' is not yet recognized.\nIf you registered it recently, then it's safe to ignore this warning message. Otherwise, you should set it to your own unique 4 character code, and register it with Microsoft at https://www.microsoft.com/typography/links/vendorlist.aspx\n",
+          "severity": "WARN",
+          "code": "unknown"
+        }
+      ]
+    },
+    {
+      "filename": "fonts/variable/RutheniumSans[wght].ttf",
+      "check_id": "mandatory_avar_table",
+      "worst_status": "WARN",
+      "subresults": [
+        {
+          "message": "The font does not include an avar table.  If the progression rates of axes is linear and no user-mapping is expected, this is fine, and this check can be ignored or excluded.",
+          "severity": "WARN",
+          "code": "missing-avar"
+        }
+      ]
+    },
+    {
+      "filename": "fonts/variable",
+      "check_id": "googlefonts/metadata/unreachable_subsetting",
+      "worst_status": "WARN",
+      "subresults": [
+        {
+          "message": "fonts/variable/RutheniumSans[wght].ttf: The following codepoints supported by the font are not covered by any subsets defined in the font's metadata file, and will never be served. You can solve this by either manually adding additional subset declarations to METADATA.pb, or by editing the glyphset definitions.\n\n* U+02D8 BREVE: try adding one of: canadian-aboriginal, yi\n* U+02D9 DOT ABOVE: try adding one of: canadian-aboriginal, yi\n* U+02DB OGONEK: try adding one of: yi, canadian-aboriginal\n* U+0302 COMBINING CIRCUMFLEX ACCENT: try adding one of: cherokee, tifinagh, math, coptic\n* U+0306 COMBINING BREVE: try adding one of: tifinagh, old-permic\n* U+0307 COMBINING DOT ABOVE: try adding one of: malayalam, tifinagh, todhri, syriac, duployan, hebrew, old-permic, math, canadian-aboriginal, tai-le, coptic\n* U+030A COMBINING RING ABOVE: try adding one of: syriac, duployan\n* U+030B COMBINING DOUBLE ACUTE ACCENT: try adding one of: osage, cherokee\n* U+030C COMBINING CARON: try adding one of: tai-le, cherokee\n* U+0326 COMBINING COMMA BELOW: try adding math\n* U+0327 COMBINING CEDILLA: try adding math\n* U+1EBC LATIN CAPITAL LETTER E WITH TILDE: try adding vietnamese\n* U+1EBD LATIN SMALL LETTER E WITH TILDE: try adding vietnamese\n* U+2007 FIGURE SPACE: try adding symbols2\n* U+202F NARROW NO-BREAK SPACE: try adding one of: mongolian, yi, phags-pa\n* U+2190 LEFTWARDS ARROW: try adding one of: symbols, math\n* U+2192 RIGHTWARDS ARROW: try adding one of: symbols, math\n* U+221E INFINITY: try adding math\n* U+2248 ALMOST EQUAL TO: try adding math\n* U+2260 NOT EQUAL TO: try adding math\n* U+25CC DOTTED CIRCLE: try adding one of: adlam, math, tagbanwa, rejang, khojki, tai-viet, thai, sundanese, elbasan, psalter-pahlavi, nko, buhid, zanabazar-square, brahmi, grantha, oriya, syriac, armenian, wancho, chakma, tagalog, soyombo, bengali, dogra, limbu, duployan, bhaiksuki, hanifi-rohingya, osage, pahawh-hmong, khudawadi, hanunoo, mongolian, coptic, gurmukhi, cham, modi, kayah-li, lao, lepcha, javanese, masaram-gondi, tai-le, sinhala, saurashtra, sogdian, tai-tham, thaana, balinese, newa, caucasian-albanian, warang-citi, gunjala-gondi, symbols, siddham, canadian-aboriginal, mende-kikakui, devanagari, malayalam, sharada, takri, kannada, tamil, tirhuta, mandaic, telugu, gujarati, meetei-mayek, kharoshthi, marchen, tifinagh, syloti-nagri, manichaean, tibetan, kaithi, yi, phags-pa, music, batak, myanmar, bassa-vah, new-tai-lue, ahom, hebrew, old-permic, khmer, buginese, mahajani, miao\n\nOr you can add the above codepoints to one of the subsets supported by the font: latin-ext, latin",
+          "severity": "WARN",
+          "code": "unreachable-subsetting"
+        }
+      ]
+    }
+  ]
+}

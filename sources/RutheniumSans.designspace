@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="300" maximum="700" default="400"/>
+  </axes>
+  <sources>
+    <source filename="RutheniumSans-Light.ufoz" name="Ruthenium Sans Light" familyname="Ruthenium Sans" stylename="Light">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </source>
+    <source filename="RutheniumSans-Regular.ufoz" name="Ruthenium Sans Regular" familyname="Ruthenium Sans" stylename="Regular">
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="RutheniumSans-Bold.ufoz" name="Ruthenium Sans Bold" familyname="Ruthenium Sans" stylename="Bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="Ruthenium Sans Light" familyname="Ruthenium Sans" stylename="Light" postscriptfontname="RutheniumSans-Light">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </instance>
+    <instance name="Ruthenium Sans Regular" familyname="Ruthenium Sans" stylename="Regular" postscriptfontname="RutheniumSans-Regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="Ruthenium Sans Medium" familyname="Ruthenium Sans" stylename="Medium" postscriptfontname="RutheniumSans-Medium">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
+      </location>
+    </instance>
+    <instance name="Ruthenium Sans SemiBold" familyname="Ruthenium Sans" stylename="SemiBold" postscriptfontname="RutheniumSans-SemiBold">
+      <location>
+        <dimension name="Weight" xvalue="600"/>
+      </location>
+    </instance>
+    <instance name="Ruthenium Sans Bold" familyname="Ruthenium Sans" stylename="Bold" postscriptfontname="RutheniumSans-Bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

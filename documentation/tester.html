@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruthenium Sans · Type tester</title>
+<link rel="stylesheet" href="../fonts/webfonts/ruthenium-sans.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4eb;color:#122b25;font:400 18px/1.5 "Ruthenium Sans",sans-serif;accent-color:#1c5d4e}
+header{background:#122b25;color:#ddfa74;padding:3vw 6vw}
+h1{font-weight:550;letter-spacing:-.035em;font-size:clamp(42px,10vw,158px);line-height:1.07;margin:.25em 0}
+header p,footer,section{display:flex;gap:1em 2em;align-items:center;flex-wrap:wrap}
+header p,footer{justify-content:space-between}
+header p{color:#f4f4eb;font-size:16px}
+main,footer{margin:3rem 6vw}
+section{border-block:1px solid #9ca89e;padding:1.4em 0}
+label{display:flex;gap:.65em;align-items:center}
+input{margin:0}
+output{min-width:3ch;font-variant-numeric:tabular-nums}
+input[type=checkbox]{width:20px;height:20px}
+#proof{font-size:clamp(32px,6vw,96px);line-height:1.25;overflow-wrap:anywhere;margin:.55em 0;white-space:pre-wrap}
+:focus-visible{outline:2px solid #318164;outline-offset:6px}
+article{border-block:1px solid #9ca89e;padding:1.5em 0;font-size:clamp(18px,3vw,42px);overflow-wrap:anywhere}
+article p{margin:.2em 0}
+button{font:inherit;background:none;color:inherit;border:none;text-decoration:underline;cursor:pointer}
+@media(max-width:500px){section{gap:1em}label{font-size:16px}header p,footer{font-size:14px}}
+</style>
+<header><p><span>Ru <sup>44</sup></span><span>Variable sans serif</span><span>1.000</span></p><h1>Ruthenium Sans</h1></header>
+<main>
+<section aria-label="Typography">
+<label>Weight <input type="range" id="weight" min="300" max="700" value="400"><output for="weight">400</output></label>
+<label>Size <input type="range" id="size" min="12" max="170" value="68"><output for="size">68</output> px</label>
+<label><input type="checkbox" id="tabular">Tabular figures</label>
+<label><input type="checkbox" id="slash">Slashed zero</label>
+<button id="reset">Reset</button>
+</section>
+<p id="hint">Type below to try the font.</p>
+<div id="proof" lang="tr" role="textbox" aria-label="Editable specimen" aria-multiline="true" contenteditable="plaintext-only" spellcheck="false">İstanbul, 07.40
+İlk vapur kıyıya yaklaşıyor.
+0123456789  ₺44,50</div>
+<article aria-label="Sample glyphs" lang="tr">
+<p>ABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZ</p>
+<p>abcçdefgğhıijklmnoöpqrsştuüvwxyz</p>
+<p>ÄÖÉØË ß æ œ ñ Ľ ľ Ő ő Ș ș Ą ą  → ↑ ← ↓</p>
+</article>
+</main>
+<footer>Ruthenium Sans · SIL Open Font License 1.1 <span>Demir Sürmeli</span></footer>
+<script>
+const el=id=>document.getElementById(id),p=el("proof"),start=p.textContent;
+const init=Math.min(96,Math.max(32,Math.round(innerWidth*.06)));
+function update(){
+ for(const id of ["weight","size"])document.querySelector('output[for="'+id+'"]').value=el(id).value;
+ p.style.fontSize=el("size").value+"px";
+ p.style.fontWeight=el("weight").value;
+ p.style.fontFeatureSettings='"tnum" '+Number(el("tabular").checked)+', "zero" '+Number(el("slash").checked);
+}
+function reset(){
+ el("weight").value=400;el("size").value=init;
+ el("tabular").checked=el("slash").checked=false;p.textContent=start;update();
+}
+el("reset").onclick=reset;
+document.querySelector("section").oninput=update;
+reset();
+document.fonts.load('400 24px "Ruthenium Sans"').then(fonts=>{
+ if(!fonts.length)throw Error();
+}).catch(()=>el("hint").textContent="Font unavailable. Keep the fonts and documentation directories together.");
+</script>
+</html>
