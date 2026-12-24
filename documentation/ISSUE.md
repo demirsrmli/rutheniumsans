@@ -8,7 +8,7 @@ Ruthenium Sans is a geometric sans serif for interfaces and short text, with an 
 
 **Menu name** — Ruthenium Sans
 
-**AI disclosure** — Demir Sürmeli provided the name and design brief. OpenAI ChatGPT / Codex generated the initial outlines in code, spacing, kerning, OpenType features, build scripts, specimen layout and documentation. DM Sans, Google Sans and Inter were visual references. No source font files or outlines were imported.
+**Project credits** — Demir Sürmeli directed the project. OpenAI ChatGPT / Codex was used to generate the initial glyph outlines, spacing, OpenType features, build scripts and documentation.
 
 **Production** — [Variable TTF and static exports](https://github.com/demirsrmli/rutheniumsans/tree/main/fonts) · [Sources and build](https://github.com/demirsrmli/rutheniumsans/tree/main/sources) · [QA and open warnings](https://github.com/demirsrmli/rutheniumsans/blob/main/documentation/QA.md)
 

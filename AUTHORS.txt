@@ -1,4 +1,3 @@
 # Authors of Ruthenium Sans
-# See README.md for design provenance and AI disclosure.
 
 Demir Sürmeli (https://github.com/demirsrmli)

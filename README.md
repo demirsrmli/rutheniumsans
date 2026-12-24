@@ -1,6 +1,6 @@
 # Ruthenium Sans
 
-![Ruthenium Sans in Turkish, with five weights and lining figures](documentation/specimen.png)
+![Ruthenium Sans with five weights, sample letters and lining figures](documentation/specimen.png)
 
 Ruthenium Sans is a variable sans serif for interface labels, headlines and short text. Its name comes from element 44, ruthenium. Look for the kicked leg on **R**, the open curve of **e**, the single-storey **g** and the small foot on **l**. In Turkish, compare **I İ ı i** with **l 1**.
 
@@ -45,11 +45,11 @@ python sources/specimen.py
 - Fontmake compiles the designspace. [finish.py](sources/finish.py) writes OpenType metadata and builds the static and web fonts. The build does not download or read another typeface.
 - See [the QA report](documentation/QA.md) for test results, checksums, remaining warnings and Fontspector commands.
 
-## Design and provenance
+## Design
 
-Demir Sürmeli initiated the project, chose the name and set the design brief. The brief drew on DM Sans, Google Sans and Inter for geometric proportions, open forms and interface legibility. No outline, source font or metric file from those families was imported.
+Ruthenium Sans is a project by [Demir Sürmeli](https://github.com/demirsrmli). DM Sans, Google Sans and Inter informed its geometric proportions and open forms. The drawings in this repository use no imported font outlines.
 
-**AI disclosure.** OpenAI ChatGPT / Codex generated the initial letter drawings in code, spacing, kerning, feature definitions, build tooling, specimen layout and documentation in response to that brief. The specimen is typeset with the resulting font. The project welcomes independent review, especially of spacing, diacritics and small-size rendering.
+Compare the [letterforms](documentation/article/letterforms.png), see [tabular figures in a timetable](documentation/article/figures.png), or read the [design notes](documentation/article/ARTICLE.en_us.html). The [square specimen](documentation/social-assets/ruthenium-square.png) is available for sharing.
 
 ## Contributing
 
@@ -61,4 +61,6 @@ See [the Google Fonts submission notes](documentation/SUBMISSION.md) for the pro
 
 Copyright 2026 The Ruthenium Sans Project Authors (https://github.com/demirsrmli/rutheniumsans)
 
-This project, including its font binaries, design sources, scripts and documentation, is distributed under the [SIL Open Font License 1.1](OFL.txt). No Reserved Font Names are declared. Retain the copyright notice and license when redistributing the font software.
+The font software, sources, scripts and project documentation are available under the [SIL Open Font License 1.1](OFL.txt). No Reserved Font Names are declared. Retain the copyright and license notices when redistributing the fonts.
+
+The specimen images are available under [CC BY-SA 4.0](documentation/image-license.txt).

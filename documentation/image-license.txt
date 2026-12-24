@@ -1,0 +1,12 @@
+Ruthenium Sans specimen artwork
+Copyright 2026 The Ruthenium Sans Project Authors
+https://github.com/demirsrmli/rutheniumsans
+
+The images in this repository are licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+
+This covers documentation/specimen.png and the images in
+documentation/article/ and documentation/social-assets/.
+The typeface, font sources and build scripts remain under the SIL Open
+Font License 1.1. See OFL.txt in the repository root.

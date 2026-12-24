@@ -21,6 +21,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: bash sources/build.sh
       - run: python sources/check.py
+      - run: python sources/specimen.py
       - run: fontspector -p googlefonts --json variable.json fonts/variable/*.ttf
       - run: fontspector -p googlefonts --json static.json fonts/ttf/rutheniumsans/*.ttf
       - uses: actions/upload-artifact@v4
@@ -30,5 +31,9 @@ jobs:
           path: |
             fonts/
             OFL.txt
+            documentation/article/
+            documentation/image-license.txt
+            documentation/social-assets/
+            documentation/tester.html
             variable.json
             static.json
