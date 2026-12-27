@@ -65,6 +65,7 @@ footer {padding:24px 0 38px;font-size:16px}
 <button data-example="text" aria-pressed="true">Text</button>
 <button data-example="figures" aria-pressed="false">Numbers</button>
 <button data-example="letters" aria-pressed="false">Letterforms</button>
+<button data-example="ast" aria-pressed="false">Asturian</button>
 </nav>
 <span id="hint">Type below to try the font.</span>
 </div>
@@ -78,16 +79,20 @@ Morning light spills across the water.</div>
 <p>À Æ Ç É Ğ İ ı Ł Ñ Ø Œ Ş ß Ű Ž</p>
 </article>
 </main>
-<footer><span>Ruthenium Sans • 1.000</span><a href="../OFL.txt">SIL Open Font License 1.1</a></footer>
+<footer><span>Ruthenium Sans • 1.001</span><a href="../OFL.txt">SIL Open Font License 1.1</a></footer>
 <script>
 const el = id => document.getElementById(id);
 const proof = el("proof");
 const examples = {text:proof.textContent, figures:"07:04   Pier 03\n08:11   Pier 01\n09:28   Pier 04\n0123456789",
+                  ast:"Ḥablar   guaḥe   Ḷḷarín   ḷḷobu\n1.ᵘ   1.ᵃ   1.ᵒˢ   1.ᵉˢ   1.ᵉʳ",
                   letters:"Rr  Gg  Aa  Qq\nI  İ  ı  i  l  1\nIllinois   Illusion   Indigo"};
 const buttons = document.querySelectorAll("[data-example]");
 function choose(name) {
   buttons.forEach(b => b.setAttribute("aria-pressed",String(b.dataset.example === name)));
-  if (name) proof.textContent = examples[name];
+  if (name) {
+    proof.lang = name === "ast" ? "ast" : "en";
+    proof.textContent = examples[name];
+  }
 }
 function update() {
   const weight = el("weight").value, size = el("size").value;

@@ -1104,6 +1104,11 @@ def design(stem):
     )
     put("ª", 390, get("a", 14, 371, 0.64, 0.64))
     put("º", 410, get("o", 9, 371, 0.655, 0.64))
+    # Modifier letters share the family’s ordinal height and sidebearings.
+    for c, ordinal in zip("ᵃᵒ", "ªº"):
+        put(c, G[ordinal][0], get(ordinal))
+    for c, b in zip("ᵉʳˢᵘ", "ersu"):
+        put(c, round(G[b][0] * 0.64) + 28, get(b, 14, 371, 0.64, 0.64))
     for c, b in zip("¹²³", "123"):
         put(c, 393, get(b, 10, 352, 0.62, 0.5))
     put("¬", 608, minus(370) + rect(552 - t, 140, 552, 370))
@@ -1223,6 +1228,7 @@ def design(stem):
             (-56 + d * 0.39, 655 + d * 0.51, -88 + d * 0.57, 682 + d * 0.51, -99 + d * 0.61, 734),
         ),
         0x30A: ring(0, 695, 210, 207, 46 + d * 0.39, 46 + d * 0.39),
+        0x323: dot(0, -132 - d * 0.3),
         0x326: path((-39, -52), (55, -52), (55, -116), (-10, -219), (-60, -219), (-20, -127), (-39, -127)),
         0x327: path(
             (-22, 15),

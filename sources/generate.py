@@ -126,7 +126,7 @@ def build_master(weight, stem):
     i.styleName = styles[weight]
     i.unitsPerEm = 1000
     i.versionMajor = 1
-    i.versionMinor = 0
+    i.versionMinor = 1
     i.ascender = 745
     i.descender = -219
     i.capHeight = 710
@@ -179,7 +179,7 @@ def build_master(weight, stem):
         if len(c) == 1 and ud.category(c).startswith("L") or c in ["idotaccent", "◌"]:
             anchors(g, c, w)
         if len(c) == 1 and ud.combining(c):
-            slot = "ogonek" if c == "̨" else "bottom" if c in "̧̦" else "top"
+            slot = "ogonek" if c == "̨" else "bottom" if c in "\u0323\u0326\u0327" else "top"
             marks[c] = slot
             g.appendAnchor(Anchor(0, 0, name="_" + slot))
             g.appendAnchor(Anchor(0, 182 if slot == "top" else -206, name=slot))
@@ -195,6 +195,10 @@ def build_master(weight, stem):
             0x1EF,
             0x21E,
             0x21F,
+            0x1E24,  # H and h with dot below
+            0x1E25,
+            0x1E36,  # L and l with dot below
+            0x1E37,
             0x1EBC,
             0x1EBD,
             0x1FE,
@@ -255,6 +259,9 @@ def build_master(weight, stem):
     # Keep the condensed caron and comma-above available in the source.
 
     f.glyphOrder = [".notdef"] + [name(c) for c in G if c != ".notdef"] + ["iogonek.dotless"]
+    # Preserve every glyph ID from 1.000.
+    additions = [name(c) for c in "ḤḥḶḷᵃᵉᵒʳˢᵘ\u0323"]
+    f.glyphOrder = [n for n in f.glyphOrder if n not in additions] + additions
     path = ROOT / (i.postscriptFontName + ".ufoz")
     f.save(path, structure="zip", overwrite=True)
     # Stable zip ordering, timestamps and Unix permissions.

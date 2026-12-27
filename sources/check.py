@@ -3,11 +3,18 @@
 import io, unicodedata
 from pathlib import Path
 from fontTools.ttLib import TTFont
+from gflanguages import LoadLanguages
 from glyphsets import unicodes_per_glyphset
 import ots
 import uharfbuzz as hb
 
 core = set(unicodes_per_glyphset("GF_Latin_Core"))
+ast = "Ḥablar guaḥe Ḷḷarín ḷḷobu 1.ᵘ 1.ᵃ 1.ᵒˢ 1.ᵉˢ 1.ᵉʳ"
+exemplars = LoadLanguages()["ast_Latn"].exemplar_chars
+ast_chars = set(ast)
+for field in ("base", "auxiliary", "marks", "numerals", "punctuation", "index"):
+    ast_chars.update(getattr(exemplars, field))
+ast_codes = set(map(ord, ast_chars))
 tr = "Iİıi Çığlık, şüphe, öğüt. İSTANBUL, IĞDIR, ŞİŞLİ. ₺12,45"
 paths = sorted(Path("fonts").rglob("*.ttf")) + sorted(Path("fonts").rglob("*.woff2"))
 assert len(paths) == 7
@@ -16,6 +23,8 @@ for path in paths:
     tt = TTFont(path)
     cmap = tt.getBestCmap()
     assert core <= cmap.keys(), core - cmap.keys()
+    assert ast_codes <= cmap.keys(), ast_codes - cmap.keys()
+    assert tt["hmtx"][cmap[0x0323]][0] == 0
     assert tt["name"].getDebugName(0) == Path("OFL.txt").read_text().splitlines()[0]
     assert tt["OS/2"].fsType == 0 and tt["OS/2"].fsSelection & 128
     assert (tt["hhea"].ascent, tt["hhea"].descent) == (980, -260)
@@ -52,6 +61,14 @@ for path in paths:
     for v in positions:
         if "fvar" in tt:
             f.set_variations({"wght": v})
+        assert shape(ast, "ast") == shape(unicodedata.normalize("NFD", ast), "ast")
+        for c, base in zip("ḤḥḶḷ", "HhLl"):
+            assert shape(c, "ast")[0][1] == shape(base, "ast")[0][1]
+        assert shape("ḶV", "ast")[0][1] == shape("LV", "ast")[0][1]
+        # B has no precomposed form with dot below. Exercise GPOS directly.
+        attached = shape("B\u0323", "ast")
+        assert len(attached) == 2 and attached[1][1] == 0
+        assert abs(attached[0][1] / 2 + attached[1][2]) <= 1
         assert shape(tr) == shape(unicodedata.normalize("NFD", tr))
         assert len(set(g[0] for g in shape("Iİıi"))) == 4
         assert shape("i")[0][0] == "idotaccent"
@@ -73,3 +90,4 @@ for path in paths:
         "weights OK",
     )
 print("GF Latin Core", len(core), "of", len(core))
+print("Asturian exemplars and issue #1 samples", len(ast_codes), "of", len(ast_codes))

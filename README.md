@@ -14,7 +14,9 @@ Install the variable TTF or choose individual static weights. Installing both se
 | --- | --- | --- |
 | Weight (`wght`) | 300–700 | Light 300, Regular 400, Medium 500, SemiBold 600, Bold 700 |
 
-The 1.000 release has 429 glyphs and 410 encoded characters. It covers GF Latin Core and includes Turkish, the Turkish lira sign, proportional figures, tabular figures (`tnum`), a slashed zero (`zero`), localized forms, kerning and mark positioning. This release is upright only.
+Version 1.001 has 440 glyphs and 421 encoded characters. It covers GF Latin Core and includes Turkish, the Turkish lira sign, proportional figures, tabular figures (`tnum`), a slashed zero (`zero`), localized forms, kerning and mark positioning. This release is upright only.
+
+For Asturian, try **Ḥablar, guaḥe, Ḷḷarín, ḷḷobu** and **1.ᵘ 1.ᵃ 1.ᵒˢ 1.ᵉˢ 1.ᵉʳ**. The four letters with a dot below also work when typed as a base letter followed by U+0323. Select **Asturian** in the [type tester](documentation/tester.html) or [compare all five weights](documentation/qa/asturian.png).
 
 For the web, copy the entire `fonts/webfonts` directory into your project. Keep the CSS file beside the WOFF2.
 
