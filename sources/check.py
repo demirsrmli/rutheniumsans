@@ -25,6 +25,12 @@ for path in paths:
     assert core <= cmap.keys(), core - cmap.keys()
     assert ast_codes <= cmap.keys(), ast_codes - cmap.keys()
     assert tt["hmtx"][cmap[0x0323]][0] == 0
+    # Equivalent ordinal and modifier forms must stay in sync.
+    for ordinal, modifier in (("ª", "ᵃ"), ("º", "ᵒ")):
+        left, right = (cmap[ord(c)] for c in (ordinal, modifier))
+        assert tt["hmtx"][left] == tt["hmtx"][right]
+        glyf = tt["glyf"]
+        assert glyf[left].getCoordinates(glyf) == glyf[right].getCoordinates(glyf)
     assert tt["name"].getDebugName(0) == Path("OFL.txt").read_text().splitlines()[0]
     assert tt["OS/2"].fsType == 0 and tt["OS/2"].fsSelection & 128
     assert (tt["hhea"].ascent, tt["hhea"].descent) == (980, -260)

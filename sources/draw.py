@@ -54,7 +54,7 @@ def oval(x, y, w, h, k=0.562, hole=False):
     )
 
 
-def design(stem):
+def design(stem, *, ordinal_source=False):
     G = {}
     s = stem
     h = round(s * 0.90)
@@ -370,6 +370,9 @@ def design(stem):
 
     put("S", 623, snake(1))
     put("s", 497, move(snake(1.18), -2, -3, 0.80, 0.755))
+
+    if ordinal_source:
+        return {c: G[c][1] for c in "aeorsu"}
 
     def vee(w, t, th):
         m = w / 2
@@ -1102,13 +1105,17 @@ def design(stem):
         )
         + bar(151, 554, 435, 762, t * 0.94),
     )
-    put("ª", 390, get("a", 14, 371, 0.64, 0.64))
-    put("º", 410, get("o", 9, 371, 0.655, 0.64))
-    # Modifier letters share the family’s ordinal height and sidebearings.
-    for c, ordinal in zip("ᵃᵒ", "ªº"):
-        put(c, G[ordinal][0], get(ordinal))
+    # Small ordinals need more ink than a scaled lowercase outline.
+    # Draw them from a heavier stem, tapering the correction toward Bold.
+    # Keep the original advances, scale and vertical position.
+    extra = max(0, round(10 - (stem - 57) * 0.08))
+    small = design(stem + extra, ordinal_source=True)
+    for c in "ªᵃ":
+        put(c, 390, move(small["a"], 14, 371, 0.64, 0.64))
+    for c in "ºᵒ":
+        put(c, 410, move(small["o"], 9, 371, 0.655, 0.64))
     for c, b in zip("ᵉʳˢᵘ", "ersu"):
-        put(c, round(G[b][0] * 0.64) + 28, get(b, 14, 371, 0.64, 0.64))
+        put(c, round(G[b][0] * 0.64) + 28, move(small[b], 14, 371, 0.64, 0.64))
     for c, b in zip("¹²³", "123"):
         put(c, 393, get(b, 10, 352, 0.62, 0.5))
     put("¬", 608, minus(370) + rect(552 - t, 140, 552, 370))

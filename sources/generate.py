@@ -126,7 +126,7 @@ def build_master(weight, stem):
     i.styleName = styles[weight]
     i.unitsPerEm = 1000
     i.versionMajor = 1
-    i.versionMinor = 1
+    i.versionMinor = 2
     i.ascender = 745
     i.descender = -219
     i.capHeight = 710
